@@ -8,6 +8,7 @@ const Nav = () => {
                 <a href="#overview"><span aria-hidden="true">▣</span> Overview</a>
                 <a href="#tech"><span aria-hidden="true">⌘</span> Tech Stack</a>
                 <a href="#projects"><span aria-hidden="true">▦</span> Projects</a>
+                <a href="#articles"><span aria-hidden="true">▤</span> Articles</a>
             </div>
         </nav>
     );

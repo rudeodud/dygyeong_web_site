@@ -35,7 +35,6 @@ const Landing = () => {
                     <h1 aria-label="안녕하세요. 저는 경대영입니다 :)">
                         <span className="typing-slot" aria-hidden="true">
                             <span className="typed-text">{typedText}</span>
-                            <span className="typing-caret"></span>
                         </span>
                     </h1>
                     <p className="landing-description">

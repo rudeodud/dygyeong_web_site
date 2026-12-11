@@ -62,20 +62,22 @@
 
 .typing-slot {
     min-width: 8.6em;
-    display: inline-flex;
-    align-items: baseline;
+    min-height: 2.16em;
+    display: inline-block;
 }
 
 .typed-text {
     white-space: pre-line;
 }
 
-.typing-caret {
+.typed-text::after {
+    content: '';
     width: 0.07em;
     height: 0.88em;
     display: inline-block;
     margin-left: 0.08em;
     background: var(--accent);
+    vertical-align: -0.06em;
     animation: caret-blink 760ms steps(1) infinite;
 }
 
@@ -257,5 +259,5 @@
 @media (prefers-reduced-motion: reduce) {
     .landing-copy,
     .landing-visual { animation: none; }
-    .typing-caret { display: none; }
+    .typed-text::after { display: none; }
 }
