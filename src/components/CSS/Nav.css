@@ -1,0 +1,48 @@
+.profile-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid var(--line);
+    background: rgba(1, 4, 9, 0.94);
+    backdrop-filter: blur(12px);
+}
+
+.nav-inner {
+    max-width: 1480px;
+    display: flex;
+    gap: 8px;
+    margin: 0 auto;
+    padding: 0 20px;
+    overflow-x: auto;
+}
+
+.nav-inner a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 12px;
+    color: #c9d1d9;
+    font-size: 0.88rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.nav-inner a span {
+    color: var(--muted);
+}
+
+.nav-inner a.active::after {
+    content: '';
+    position: absolute;
+    right: 8px;
+    bottom: -1px;
+    left: 8px;
+    height: 2px;
+    background: var(--accent);
+}
+
+.nav-inner a:hover {
+    color: #ffffff;
+}
