@@ -58,7 +58,7 @@ const Landing = () => {
                     </div>
                     <div className="landing-photo-meta">
                         <span>01</span>
-                        <p>Dea young gyeong</p>
+                        <p>Gyeong dea young</p>
                         <span>PORTFOLIO</span>
                     </div>
                 </div>

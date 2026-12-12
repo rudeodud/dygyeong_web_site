@@ -33,7 +33,7 @@ const Overview = ({ techStack }) => {
 
                 <div className="profile-identity">
                     <h1>경대영</h1>
-                    <p className="english-name">Dea young gyeong</p>
+                    <p className="english-name">Gyeong dea young</p>
                     <p className="profile-intro">
                         Cloud/DevOps Engineer
                     </p>
