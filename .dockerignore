@@ -6,5 +6,6 @@ dist
 .env.*
 Dockerfile*
 compose*.yaml
+Caddyfile
 README.md
 npm-debug.log*
