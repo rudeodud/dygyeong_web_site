@@ -34,19 +34,7 @@
 .site-brand {
     display: flex;
     align-items: center;
-    gap: 9px;
     font-size: 0.92rem;
-}
-
-.brand-mark {
-    width: 31px;
-    height: 31px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    font-size: 0.72rem;
-    font-weight: 800;
 }
 
 .header-path {

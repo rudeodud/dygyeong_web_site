@@ -10,7 +10,6 @@ const Header = () => {
                     <span></span>
                 </button>
                 <a className="site-brand" href="#home" aria-label="페이지 처음으로 이동">
-                    <span className="brand-mark">DY</span>
                     <strong>dygyeong</strong>
                 </a>
                 <span className="header-path">/ portfolio</span>
