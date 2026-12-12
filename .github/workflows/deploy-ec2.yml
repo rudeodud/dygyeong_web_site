@@ -61,7 +61,7 @@ jobs:
 
           rsync -az --delete \
             --include '/.dockerignore' \
-            --include '/Caddyfile' \
+            --include '/caddy/***' \
             --include '/Dockerfile' \
             --include '/compose.yaml' \
             --include '/nginx.conf' \
@@ -76,4 +76,4 @@ jobs:
             ./ "$EC2_USER@$EC2_HOST:dygyeong-web-site/"
 
           ssh "${ssh_options[@]}" "$EC2_USER@$EC2_HOST" \
-            'cd "$HOME/dygyeong-web-site" && docker compose up -d --build --wait --wait-timeout 120 && docker compose ps'
+            'cd "$HOME/dygyeong-web-site" && docker compose up -d --build --wait --wait-timeout 120 && docker compose exec -T caddy caddy reload --config /etc/caddy/Caddyfile && docker compose ps'

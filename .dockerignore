@@ -20,6 +20,6 @@ id_ecdsa
 id_ed25519
 Dockerfile*
 compose*.yaml
-Caddyfile
+caddy/
 README.md
 npm-debug.log*
