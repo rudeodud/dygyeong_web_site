@@ -17,10 +17,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: '22'
           cache: npm
@@ -60,10 +60,18 @@ jobs:
           ssh "${ssh_options[@]}" "$EC2_USER@$EC2_HOST" 'mkdir -p "$HOME/dygyeong-web-site"'
 
           rsync -az --delete \
-            --exclude '/.git/' \
-            --exclude '/node_modules/' \
-            --exclude '/dist/' \
-            --exclude '/.env' \
+            --include '/.dockerignore' \
+            --include '/Caddyfile' \
+            --include '/Dockerfile' \
+            --include '/compose.yaml' \
+            --include '/nginx.conf' \
+            --include '/index.html' \
+            --include '/vite.config.js' \
+            --include '/package.json' \
+            --include '/package-lock.json' \
+            --include '/src/***' \
+            --include '/public/***' \
+            --exclude '*' \
             -e "ssh -i $RUNNER_TEMP/deploy-ssh/key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/deploy-ssh/known_hosts -p $EC2_PORT" \
             ./ "$EC2_USER@$EC2_HOST:dygyeong-web-site/"
 

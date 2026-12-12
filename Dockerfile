@@ -5,7 +5,9 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 
-COPY . .
+COPY index.html vite.config.js ./
+COPY src ./src
+COPY public ./public
 RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:stable-alpine
