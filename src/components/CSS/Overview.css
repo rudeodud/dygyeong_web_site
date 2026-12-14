@@ -200,20 +200,6 @@
     background: rgba(139, 148, 158, 0.38);
 }
 
-.card-header {
-    display: flex;
-    gap: 8px;
-    padding: 16px 22px;
-    border-bottom: 1px solid var(--line);
-    color: var(--muted);
-    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-    font-size: 0.8rem;
-}
-
-.card-header strong {
-    color: var(--text);
-}
-
 .readme-body {
     padding: 32px;
 }
