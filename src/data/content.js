@@ -20,12 +20,21 @@ export const projects = [
     {
         id: 'project-03',
         image: '/project-03.jpg',
-        imageAlt: 'Project 02 대표 이미지',
+        imageAlt: 'Splunk AWS 데이터 분석 프로젝트 대표 이미지',
         title: 'Splunk_AWS_Data_analyze',
         description: 'AWS 환경에서 Splunk를 연동하여 애플리케이션 로그를 수집, 분석 및 모니터링하는 프로젝트입니다.',
         tags: ['AWS', 'splunk'],
         url: 'https://github.com/rudeodud/Splunk_AWS_Data_analyze',
-    },  
+    },
+    {
+        id: 'project-04',
+        image: '/project-aws-portfolio.svg',
+        imageAlt: 'GitHub Actions에서 S3와 CloudFront로 이어지는 포트폴리오 배포 구조',
+        title: 'dygyeong_web_site',
+        description: 'React 포트폴리오를 비공개 S3 버킷과 CloudFront로 배포하고 Route 53, ACM, GitHub Actions OIDC 기반 CI/CD를 구성한 프로젝트입니다.',
+        tags: ['AWS', 'S3', 'CloudFront', 'GitHub Actions', 'OIDC', 'React'],
+        url: 'https://github.com/rudeodud/dygyeong_web_site',
+    },
 ]
 
 export const articles = [
