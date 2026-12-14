@@ -34,13 +34,9 @@ const Landing = () => {
                     <p className="landing-eyebrow">Cloud Engineer · DevOps</p>
                     <h1 aria-label="안녕하세요. 저는 경대영입니다 :)">
                         <span className="typing-slot" aria-hidden="true">
-                            <span className="typed-text">{typedText}</span>
+                            <span className="typed-tex  t">{typedText}</span>
                         </span>
                     </h1>
-                    <p className="landing-description">
-                        안정적인 클라우드 인프라와 더 나은 배포 환경을 고민하며,
-                        운영을 이해하는 엔지니어를 향해 배우고 있습니다.
-                    </p>
                     <a className="landing-button" href="#overview">소개 보기</a>
                 </div>
 

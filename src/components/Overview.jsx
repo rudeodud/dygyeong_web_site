@@ -82,16 +82,6 @@ const Overview = ({ techStack }) => {
             </aside>
 
             <div className="profile-content">
-                <section className="content-card readme-card">
-                    <div className="readme-body">
-                        <p className="hello">안녕하세요! <span aria-hidden="true">👋</span></p>
-                        <h2>클라우드와 운영을 함께 이해하는<br />엔지니어를 향해 배우고 있습니다.</h2>
-                        <p>
-                            작은 개선이 더 안정적인 서비스와 더 나은 개발 경험으로 이어진다고 생각합니다.
-                        </p>
-                    </div>
-                </section>
-
                 <div className="section-divider" aria-hidden="true"></div>
 
                 <section className="content-card" id="tech">
