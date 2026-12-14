@@ -16,6 +16,7 @@ concurrency:
 env:
   AWS_REGION: ap-northeast-2
   AWS_ACCOUNT_ID: '843578292124'
+  AWS_ROLE_ARN: arn:aws:iam::843578292124:role/GitHubActionsDygyeongWebDeploy
   S3_BUCKET: dygyeong-web-prod
   CLOUDFRONT_DISTRIBUTION_ID: E391P4R89EXRS5
 
@@ -41,7 +42,7 @@ jobs:
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6.3.2
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-to-assume: ${{ env.AWS_ROLE_ARN }}
           role-session-name: github-actions-dygyeong-web
           aws-region: ${{ env.AWS_REGION }}
           allowed-account-ids: ${{ env.AWS_ACCOUNT_ID }}
