@@ -88,7 +88,7 @@ const Overview = ({ techStack }) => {
                     <div className="section-title">
                         <div>
                             <span>My toolkit</span>
-                            <h2>Skills</h2>
+                            <h2>SKILLS</h2>
                         </div>
                         <span className="section-count">{techStack.length} groups</span>
                     </div>
