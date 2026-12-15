@@ -10,11 +10,52 @@
   --surface: #0d1117;
   --surface-soft: #161b22;
   --text: #f0f6fc;
+  --text-soft: #c9d1d9;
   --muted: #8b949e;
   --accent: #ff6b5f;
   --accent-soft: rgba(255, 107, 95, 0.12);
   --blue: #58a6ff;
   --line: #30363d;
+  --nav-background: rgba(1, 4, 9, 0.94);
+  --grid-line: rgba(48, 54, 61, 0.16);
+  --blue-faint: rgba(88, 166, 255, 0.12);
+  --blue-ring: rgba(88, 166, 255, 0.32);
+  --blue-glow: rgba(88, 166, 255, 0.22);
+  --button-hover: #1c2430;
+  --frame-background: rgba(22, 27, 34, 0.78);
+  --placeholder-start: #2b3b55;
+  --placeholder-end: #161b22;
+  --card-gradient-end: #1f2937;
+  --divider: rgba(139, 148, 158, 0.38);
+  --selection-text: #ffffff;
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --background: #f6f8fa;
+  --header: #ffffff;
+  --surface: #ffffff;
+  --surface-soft: #f6f8fa;
+  --text: #1f2328;
+  --text-soft: #24292f;
+  --muted: #59636e;
+  --accent: #cf4b42;
+  --accent-soft: rgba(207, 75, 66, 0.1);
+  --blue: #0969da;
+  --line: #d0d7de;
+  --nav-background: rgba(255, 255, 255, 0.94);
+  --grid-line: rgba(31, 35, 40, 0.08);
+  --blue-faint: rgba(9, 105, 218, 0.1);
+  --blue-ring: rgba(9, 105, 218, 0.24);
+  --blue-glow: rgba(9, 105, 218, 0.14);
+  --button-hover: #eaeef2;
+  --frame-background: rgba(255, 255, 255, 0.82);
+  --placeholder-start: #dbeafe;
+  --placeholder-end: #eaeef2;
+  --card-gradient-end: #eaeef2;
+  --divider: rgba(31, 35, 40, 0.2);
+  --selection-text: #ffffff;
+  color-scheme: light;
 }
 
 * {
@@ -43,6 +84,7 @@ body {
   min-height: 100vh;
   color: var(--text);
   background: var(--background);
+  transition: color 180ms ease, background-color 180ms ease;
 }
 
 #root {
@@ -55,7 +97,7 @@ a {
 }
 
 ::selection {
-  color: #ffffff;
+  color: var(--selection-text);
   background: var(--accent);
 }
 
@@ -75,5 +117,5 @@ a:focus-visible {
 }
 
 .app-shell :is(h1, h2, h3, p, a, button, span, small, strong, code, li) {
-  color: #ffffff !important;
+  color: var(--text) !important;
 }
