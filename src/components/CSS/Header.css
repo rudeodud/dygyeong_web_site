@@ -12,37 +12,6 @@
     padding: 0 20px;
 }
 
-.theme-toggle {
-    min-width: 84px;
-    height: 34px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    margin-left: auto;
-    padding: 0 11px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface-soft);
-    color: var(--text);
-    font: inherit;
-    font-size: 0.78rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: border-color 160ms ease, background-color 160ms ease;
-}
-
-.theme-toggle:hover {
-    border-color: var(--blue);
-    background: var(--button-hover);
-}
-
-.theme-toggle svg {
-    width: 16px;
-    height: 16px;
-    flex: none;
-}
-
 .menu-button {
     width: 34px;
     height: 34px;
@@ -75,6 +44,4 @@
 
 @media (max-width: 600px) {
     .header-path { display: none; }
-    .theme-toggle { min-width: 34px; padding: 0 8px; }
-    .theme-toggle span { display: none; }
 }

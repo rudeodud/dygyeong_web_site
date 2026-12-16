@@ -37,8 +37,8 @@ function App() {
 
   return (
     <div className="app-shell">
-      <Header theme={theme} onThemeToggle={toggleTheme} />
-      <Nav />
+      <Header />
+      <Nav theme={theme} onThemeToggle={toggleTheme} />
       <Landing />
       <Overview techStack={techStack} />
     </div>
