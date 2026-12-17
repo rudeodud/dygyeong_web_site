@@ -34,7 +34,7 @@ const Landing = () => {
                     <p className="landing-eyebrow">Cloud Engineer · DevOps</p>
                     <h1 aria-label="안녕하세요. 저는 경대영입니다 :)">
                         <span className="typing-slot" aria-hidden="true">
-                            <span className="typed-tex  t">{typedText}</span>
+                            <span className="typed-text">{typedText}</span>
                         </span>
                     </h1>
                     <a className="landing-button" href="#overview">소개 보기</a>
