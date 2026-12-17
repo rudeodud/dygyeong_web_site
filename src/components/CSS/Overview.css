@@ -388,15 +388,17 @@
     transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
-.portfolio-card:hover {
-    position: relative;
-    z-index: 1;
-    border-color: var(--blue);
-    box-shadow:
-        0 0 0 1px var(--blue-ring),
-        0 0 18px var(--blue-glow);
-    text-decoration: none;
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+    .portfolio-card:hover {
+        position: relative;
+        z-index: 1;
+        border-color: var(--blue);
+        box-shadow:
+            0 0 0 1px var(--blue-ring),
+            0 0 18px var(--blue-glow);
+        text-decoration: none;
+        transform: translateY(-2px);
+    }
 }
 
 .card-image {
@@ -479,21 +481,38 @@
 }
 
 @media (max-width: 650px) {
-    .profile-layout { width: min(100% - 28px, 540px); padding-top: 24px; }
-    .profile-sidebar { grid-template-columns: 100px 1fr; gap: 0 20px; }
+    .profile-layout { width: min(100% - 24px, 540px); gap: 24px; padding: 22px 0 56px; }
+    .profile-sidebar { grid-template-columns: 88px minmax(0, 1fr); gap: 0 16px; }
     .profile-identity { padding: 5px 0 13px; }
-    .profile-identity h1 { font-size: 1.4rem; }
-    .english-name { margin-bottom: 10px; font-size: 0.95rem; }
-    .profile-intro { font-size: 0.9rem; }
-    .profile-meta { grid-column: 1 / -1; margin-top: 18px; }
+    .profile-identity h1 { font-size: 1.3rem; }
+    .english-name { margin-bottom: 8px; font-size: 0.84rem; }
+    .profile-intro { font-size: 0.84rem; }
+    .profile-meta { grid-column: 1 / -1; margin-top: 16px; }
     .profile-links { grid-column: 1 / -1; }
-    .readme-body, .section-title { padding-right: 20px; padding-left: 20px; }
-    .tech-list { padding: 0 20px 20px; }
-    .tech-list article { grid-template-columns: 1fr; gap: 12px; }
+    .content-card { border-radius: 8px; }
+    .readme-body, .section-title { padding-right: 16px; padding-left: 16px; }
+    .section-title { gap: 12px; padding-top: 22px; padding-bottom: 14px; }
+    .section-title h2 { font-size: 1.18rem; }
+    .section-count { padding: 4px 7px; font-size: 0.7rem; }
+    .tech-list { padding: 0 16px 18px; }
+    .tech-list article { grid-template-columns: 1fr; gap: 10px; padding: 18px 0 18px 28px; }
     .content-grid { grid-template-columns: 1fr; gap: 10px; padding: 12px; }
-    .portfolio-card { min-height: 320px; }
+    .portfolio-card { min-height: 0; padding: 14px; }
+    .card-image { margin-bottom: 14px; }
+    .card-copy h3 { font-size: 1rem; }
+    .card-copy p { font-size: 0.84rem; }
+    .card-tags { margin-top: 14px; }
     .content-search { padding: 12px; }
+    .tag-filter button { min-height: 40px; padding: 8px 12px; }
     .section-divider { margin: 24px 0; }
+}
+
+@media (max-width: 380px) {
+    .profile-layout { width: calc(100% - 20px); }
+    .profile-sidebar { grid-template-columns: 76px minmax(0, 1fr); gap: 0 14px; }
+    .profile-identity h1 { font-size: 1.2rem; }
+    .section-title { align-items: center; }
+    .content-grid { padding: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

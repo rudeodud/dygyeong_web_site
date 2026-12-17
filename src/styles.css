@@ -82,6 +82,7 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  overflow-x: clip;
   color: var(--text);
   background: var(--background);
   transition: color 180ms ease, background-color 180ms ease;
@@ -104,6 +105,10 @@ a {
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  touch-action: manipulation;
 }
 
 button:focus-visible,
