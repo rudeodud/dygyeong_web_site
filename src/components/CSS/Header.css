@@ -44,5 +44,6 @@
 
 @media (max-width: 600px) {
     .header-inner { height: 52px; padding: 0 14px; }
+    .menu-button { width: 40px; height: 40px; padding: 0 11px; }
     .header-path { display: none; }
 }

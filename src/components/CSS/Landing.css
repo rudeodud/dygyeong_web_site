@@ -254,6 +254,7 @@
     .landing-copy h1 { font-size: clamp(2.15rem, 10.5vw, 3rem); line-height: 1.14; }
     .typing-slot { width: 100%; min-width: 0; min-height: 2.28em; }
     .landing-description { font-size: 0.95rem; }
+    .landing-button { min-height: 52px; padding: 0 24px; font-size: 1rem; }
     .landing-visual { width: min(72vw, 280px); justify-self: center; }
     .landing-photo-meta { gap: 8px; font-size: 0.64rem; }
     .scroll-hint { display: none; }
