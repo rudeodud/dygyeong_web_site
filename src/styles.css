@@ -121,6 +121,16 @@ a:focus-visible {
   min-height: 100vh;
 }
 
+:is(#home, #overview, #tech, #projects, #articles) {
+  scroll-margin-top: 64px;
+}
+
+@media (max-width: 600px) {
+  :is(#home, #overview, #tech, #projects, #articles) {
+    scroll-margin-top: 12px;
+  }
+}
+
 .app-shell :is(h1, h2, h3, p, a, button, span, small, strong, code, li) {
   color: var(--text) !important;
 }
