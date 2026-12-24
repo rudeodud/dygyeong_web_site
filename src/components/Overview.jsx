@@ -1,10 +1,35 @@
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import "./CSS/Overview.css"
 import { articles, projects } from "../data/content"
 import PortfolioCard from "./PortfolioCard"
 
+const shareableCards = [...projects, ...articles]
+
 const Overview = ({ techStack }) => {
     const [selectedTag, setSelectedTag] = useState('전체')
+    const [linkedCard, setLinkedCard] = useState(null)
+
+    useEffect(() => {
+        const openLinkedCard = () => {
+            const id = window.location.hash.slice(1)
+            const card = shareableCards.find((item) => item.id === id)
+            if (card) {
+                setSelectedTag((tag) => card.tags.includes(tag) ? tag : '전체')
+            }
+            setLinkedCard(card ?? null)
+        }
+
+        openLinkedCard()
+        window.addEventListener('hashchange', openLinkedCard)
+        return () => window.removeEventListener('hashchange', openLinkedCard)
+    }, [])
+
+    useEffect(() => {
+        if (!linkedCard) return
+        const card = document.getElementById(linkedCard.id)
+        card?.focus({ preventScroll: true })
+        card?.scrollIntoView({ block: 'start', behavior: 'instant' })
+    }, [linkedCard])
     const portfolioTags = useMemo(
         () => ['전체', ...new Set([...projects, ...articles].flatMap((item) => item.tags))],
         [],
