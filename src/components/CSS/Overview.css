@@ -420,9 +420,21 @@
 }
 
 .card-share button {
+    transition: background-color 180ms ease, transform 150ms ease;
     min-height: 44px;
     padding: 0 12px;
     cursor: pointer;
+}
+
+.card-share button:active {
+    background-color: #000;
+    color: #fff !important;
+    transform: translateY(1px) scale(0.96);
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-share button:active { transform: none; }
 }
 
 .card-share input {
