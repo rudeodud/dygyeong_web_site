@@ -1,22 +1,6 @@
-import { useState } from 'react'
+import ShareButton from './ShareButton'
 
 const PortfolioCard = ({ item, type }) => {
-    const [status, setStatus] = useState('')
-    const [manualUrl, setManualUrl] = useState('')
-
-    const copyLink = async () => {
-        const url = new URL(window.location.href)
-        url.hash = item.id
-        try {
-            await navigator.clipboard.writeText(url.href)
-            setStatus('복사 완료')
-            setManualUrl('')
-        } catch {
-            setStatus('주소를 직접 복사해 주세요.')
-            setManualUrl(url.href)
-        }
-    }
-
     return (
         <article className="portfolio-card" id={item.id} tabIndex={-1}>
             <div className="card-image">
@@ -40,16 +24,7 @@ const PortfolioCard = ({ item, type }) => {
             <ul className="card-tags" aria-label={`${item.title} 태그`}>
                 {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
             </ul>
-            <div className="card-share">
-                <button type="button" onClick={copyLink} aria-label={`${item.title} 링크 복사`}>
-                    링크 복사
-                </button>
-                <span role="status">{status}</span>
-                {manualUrl && (
-                    <input aria-label="공유할 카드 주소" value={manualUrl} readOnly
-                        onFocus={(event) => event.currentTarget.select()} />
-                )}
-            </div>
+            <ShareButton label={item.title} target={item.id} />
         </article>
     )
 }

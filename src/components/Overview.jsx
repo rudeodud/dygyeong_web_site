@@ -1,27 +1,41 @@
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useState } from "react"
+import ShareButton from "./ShareButton"
 import "./CSS/Overview.css"
 import { articles, projects } from "../data/content"
 import PortfolioCard from "./PortfolioCard"
 
 const shareableCards = [...projects, ...articles]
+const portfolioTags = ['전체', ...new Set(shareableCards.flatMap((item) => item.tags))]
+
+function readLocation() {
+    const url = new URL(window.location.href)
+    const tag = url.searchParams.get('tag')
+    const card = shareableCards.find((item) => item.id === url.hash.slice(1))
+    const valid = portfolioTags.includes(tag) && (!card || card.tags.includes(tag))
+    return { selectedTag: valid ? tag : '전체', linkedCard: card }
+}
 
 const Overview = ({ techStack }) => {
-    const [selectedTag, setSelectedTag] = useState('전체')
-    const [linkedCard, setLinkedCard] = useState(null)
+    const [{ selectedTag, linkedCard }, setLocation] = useState(readLocation)
+
+    const selectTag = (tag) => {
+        if (tag === selectedTag) return
+        const url = new URL(window.location.href)
+        if (tag === '전체') url.searchParams.delete('tag')
+        else url.searchParams.set('tag', tag)
+        url.hash = 'projects'
+        window.history.pushState(null, '', url)
+        setLocation(readLocation())
+    }
 
     useEffect(() => {
-        const openLinkedCard = () => {
-            const id = window.location.hash.slice(1)
-            const card = shareableCards.find((item) => item.id === id)
-            if (card) {
-                setSelectedTag((tag) => card.tags.includes(tag) ? tag : '전체')
-            }
-            setLinkedCard(card ?? null)
+        const syncLocation = () => setLocation(readLocation())
+        window.addEventListener('popstate', syncLocation)
+        window.addEventListener('hashchange', syncLocation)
+        return () => {
+            window.removeEventListener('popstate', syncLocation)
+            window.removeEventListener('hashchange', syncLocation)
         }
-
-        openLinkedCard()
-        window.addEventListener('hashchange', openLinkedCard)
-        return () => window.removeEventListener('hashchange', openLinkedCard)
     }, [])
 
     useEffect(() => {
@@ -30,10 +44,6 @@ const Overview = ({ techStack }) => {
         card?.focus({ preventScroll: true })
         card?.scrollIntoView({ block: 'start', behavior: 'instant' })
     }, [linkedCard])
-    const portfolioTags = useMemo(
-        () => ['전체', ...new Set([...projects, ...articles].flatMap((item) => item.tags))],
-        [],
-    )
     const filteredProjects = selectedTag === '전체'
         ? projects
         : projects.filter((project) => project.tags.includes(selectedTag))
@@ -141,12 +151,15 @@ const Overview = ({ techStack }) => {
                                 type="button"
                                 className={selectedTag === tag ? 'active' : ''}
                                 aria-pressed={selectedTag === tag}
-                                onClick={() => setSelectedTag(tag)}
+                                onClick={() => selectTag(tag)}
                             >
                                 {tag}
                             </button>
                         ))}
                     </div>
+                    {selectedTag !== '전체' && (
+                        <ShareButton key={selectedTag} label={selectedTag + ' 태그'} target="projects" />
+                    )}
                 </div>
 
                 <section className="content-card project-section" id="projects">
