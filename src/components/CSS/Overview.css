@@ -420,21 +420,27 @@
 }
 
 .card-share button {
-    transition: background-color 180ms ease, transform 150ms ease;
-    min-height: 44px;
-    padding: 0 12px;
+    transition: background-color 180ms ease, color 180ms ease, transform 150ms ease;
+    min-height: 30px;
+    padding: 0 9px;
+    font-size: 0.75rem;
+    background-color: color-mix(in srgb, var(--surface-soft), var(--text) 8%);
     cursor: pointer;
 }
 
-.card-share button:active {
-    background-color: #000;
-    color: #fff !important;
+@media (pointer: coarse) {
+    .card-share button { min-height: 36px; }
+}
+
+.app-shell .card-share button:active {
+    background-color: var(--text);
+    color: var(--surface-soft) !important;
     transform: translateY(1px) scale(0.96);
     transition: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .card-share button:active { transform: none; }
+    .app-shell .card-share button:active { transform: none; }
 }
 
 .card-share input {
